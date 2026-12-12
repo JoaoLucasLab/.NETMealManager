@@ -11,7 +11,7 @@ public partial class RecipeIngredient
 
     public decimal Quantity { get; set; }
 
-    public sbyte IsOpitional { get; set; }
+    public sbyte IsOptional { get; set; }
 
     public int UnitId { get; set; }
 

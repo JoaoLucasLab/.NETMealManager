@@ -289,7 +289,7 @@ public partial class AppDbContext : DbContext
 
             entity.Property(e => e.RecipeId).HasColumnName("recipe_id");
             entity.Property(e => e.IngredientId).HasColumnName("ingredient_id");
-            entity.Property(e => e.IsOpitional).HasColumnName("is_opitional");
+            entity.Property(e => e.IsOptional).HasColumnName("is_optional");
             entity.Property(e => e.Quantity)
                 .HasPrecision(5, 2)
                 .HasColumnName("quantity");

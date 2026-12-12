@@ -212,7 +212,7 @@ CREATE TABLE IF NOT EXISTS `main`.`recipe_ingredients` (
   `recipe_id` INT NOT NULL,
   `ingredient_id` INT NOT NULL,
   `quantity` DECIMAL(5,2) NOT NULL,
-  `is_opitional` TINYINT NOT NULL,
+  `is_optional` TINYINT NOT NULL,
   `unit_id` INT NOT NULL,
   PRIMARY KEY (`recipe_id`, `ingredient_id`),
   INDEX `fk_ingredients2_idx` (`ingredient_id` ASC) VISIBLE,

@@ -83,7 +83,7 @@ INSERT IGNORE INTO `instructions` (`instruction_id`, `step_number`, `description
     (9, 2, 'Saute garlic in olive oil, then toss with pasta, parmesan, and pasta water.', 4);
  
 INSERT IGNORE INTO `recipe_ingredients`
-    (`recipe_id`, `ingredient_id`, `quantity`, `is_opitional`, `unit_id`)
+    (`recipe_id`, `ingredient_id`, `quantity`, `is_optional`, `unit_id`)
 VALUES
     (1, 1, 1.00, 0, 3), (1, 2, 2.00, 0, 3), (1, 3, 1.00, 0, 6), (1, 4, 0.50, 1, 3),
     (2, 5, 1.50, 0, 4), (2, 6, 2.00, 0, 3), (2, 7, 2.00, 0, 3), (2, 10, 2.00, 0, 2),
