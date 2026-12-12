@@ -214,17 +214,28 @@
         deleteConfirmation = false;
         saveError = null;
 
-        await using var db = await DbFactory.CreateDbContextAsync();
-        recipe = await db.Recipes
-            .Include(item => item.Tags)
-            .Include(item => item.Instructions)
-            .Include(item => item.RecipeIngredients)
-                .ThenInclude(item => item.Ingredient)
-            .Include(item => item.RecipeIngredients)
-                .ThenInclude(item => item.Unit)
-            .Include(item => item.RecipeImages)
-            .FirstOrDefaultAsync(item => item.RecipeId == RecipeId);
-        isLoading = false;
+        try
+        {
+            await using var db = await DbFactory.CreateDbContextAsync();
+            recipe = await db.Recipes
+                .Include(item => item.Tags)
+                .Include(item => item.Instructions)
+                .Include(item => item.RecipeIngredients)
+                    .ThenInclude(item => item.Ingredient)
+                .Include(item => item.RecipeIngredients)
+                    .ThenInclude(item => item.Unit)
+                .Include(item => item.RecipeImages)
+                .FirstOrDefaultAsync(item => item.RecipeId == RecipeId);
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "Failed to load recipe {RecipeId}.", RecipeId);
+            throw;
+        }
+        finally
+        {
+            isLoading = false;
+        }
     }
 
     private void BeginEditing()
